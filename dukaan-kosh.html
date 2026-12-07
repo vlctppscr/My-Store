@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dukaan Kosh - Shop Billing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--g:#84b068;--o:#d08c22;--c:#ece8d8;--ol:#8a7a2e;--bg:#fff;--tx:#2b2b2b;--mu:#777;--bd:#e0dbc6;--card:#f6f6f2;--on:#ded9b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1d1a;--tx:#eee;--mu:#aaa;--c:#2e2d24;--bd:#4a4733;--card:#262621;--on:#4a4733;--ol:#d4c46e}}
+:root[data-theme="dark"]{--bg:#1c1d1a;--tx:#eee;--mu:#aaa;--c:#2e2d24;--bd:#4a4733;--card:#262621;--on:#4a4733;--ol:#d4c46e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Khand,system-ui,sans-serif;font-size:18px}
+#app{max-width:520px;margin:0 auto;padding:12px 14px 130px}
+.hd{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.shopn{flex:1;font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:44px;height:44px;border-radius:12px;background:var(--c);display:grid;place-items:center;border:0;font-size:22px}
+.chip{border:1.5px solid var(--bd);border-radius:12px;padding:6px 10px;background:none;color:var(--ol);font:inherit;font-weight:600}
+.chip.on{background:var(--on)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:10px 4px;border:0;border-radius:12px 12px 0 0;background:var(--card);color:var(--mu);font:inherit;font-size:20px;font-weight:500}
+.tabs button.on{background:var(--on);color:var(--ol);font-weight:700}
+.badge{background:var(--mu);color:#fff;border-radius:8px;padding:0 8px;font-size:16px}
+.box{background:var(--c);border-radius:16px;padding:8px;margin-bottom:12px}
+.box label{display:block;text-align:center;color:var(--ol);font-weight:500}
+input,select{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:12px;font:inherit;font-size:20px;background:var(--bg);color:var(--tx);margin-top:4px}
+.btn{width:100%;padding:11px;border:0;border-radius:18px;font:inherit;font-size:22px;font-weight:700;color:#fff;background:var(--g);box-shadow:0 4px 0 rgba(0,0,0,.15);margin-top:8px}
+.btn.o{background:var(--o)}.btn.c{background:var(--on);color:var(--ol)}.btn.sm{width:auto;padding:8px 18px;margin:0}
+.mu{color:var(--mu)}.ct{text-align:center}
+.link{color:var(--o);font-weight:700;text-decoration:underline;background:none;border:0;font:inherit}
+.li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{border:0;background:none;font-size:20px;padding:4px}
+.cam{position:relative;height:190px;background:#000;border-radius:14px;overflow:hidden;margin-bottom:8px}
+.cam video{width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;inset:22% 14%;border:2px solid var(--g);border-radius:14px}
+.manual{display:flex;gap:8px;align-items:center;margin-bottom:8px}.manual input{margin:0}
+.tot{position:sticky;bottom:100px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+.pay{display:flex;gap:4px}.pay .btn{width:auto;padding:10px 12px;font-size:19px;margin:0;border-radius:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;display:flex;justify-content:space-around;align-items:flex-end;background:var(--bg);border-top:1px solid var(--bd);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{background:none;border:0;font:inherit;color:var(--mu);font-size:18px;display:flex;flex-direction:column;align-items:center;gap:0}
+.nav button span{font-size:34px}.nav button.on{color:var(--tx);font-weight:700}
+.nav .mid span{background:var(--g);border-radius:20px;padding:8px 18px;margin-top:-28px;font-size:36px}
+#mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:14px}
+#mod.on{display:flex}
+.sheet{background:var(--bg);border-radius:22px;padding:16px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.fr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bd);padding:4px 0}.fr span{flex:1}.fr input{width:45%;text-align:center;font-weight:700;margin:0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:10px}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px}
+.bar i{display:block;width:100%;background:var(--g);border-radius:8px 8px 0 0;min-height:4px}
+.tag{border-radius:10px;padding:0 10px;font-weight:700;font-size:17px}
+.cash{background:#f6e6c8;color:var(--o)}.online{background:#dcebd2;color:#4d7a33}.udhaar{background:#fde0e0;color:#d33}
+.warn{border:1.5px solid var(--o);border-radius:12px;padding:8px 12px;color:var(--o);font-weight:600;margin:8px 0;background:none;width:100%;text-align:left;font-size:19px}
+.recp{background:#fff;color:#222;border:1px solid var(--bd);border-radius:0 0 22px 22px;padding:0 14px;margin:0 12px}
+.recp .li{border-color:#ddd}
+.prn{background:#2b2b2b;border-radius:24px;color:#fff;padding:14px 14px 28px;text-align:center;font-size:34px;font-weight:700}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plan{border:1.5px solid var(--g);border-radius:20px;padding:12px;text-align:center}.plan.y{border-color:var(--o)}
+.grid2{display:grid;grid-template-columns:1fr 1.6fr;border:1.5px solid var(--bd);border-radius:20px;min-height:320px}
+.grid2>div{padding:8px}.grid2>div:first-child{border-right:1.5px solid var(--bd)}
+.cu{border:1.5px solid var(--bd);border-radius:12px;padding:6px 10px;margin-bottom:6px;background:var(--card)}.cu.on{border-color:var(--o)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:14px;z-index:30;display:none;max-width:85%;text-align:center}
+@media print{.nav,.hd{display:none}}
+</style></head><body>
+<div id="app"></div><div id="mod"></div><div id="toast"></div>
+<script>
+const K='dukaan_kosh_v1';let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{user:null,session:false,items:{},bills:[],nid:1};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+(Math.round(n*100)/100);
+const L={en:{shop:'My Shop',bill:'Make Bill',sales:'My Sales',scan:'Scan and Stock',low:'Low stock',search:'Search item'},
+hi:{shop:'मेरी दुकान',bill:'बिल बनाओ',sales:'मेरी बिक्री',scan:'स्कैन करके स्टॉक जोड़ो',low:'कम स्टॉक',search:'सामान खोजो'}};
+const t=k=>(L[(S.user&&S.user.lang)||'en']||L.en)[k]||k;
+let scr='main',tab='shop',stab='items',sales='sales',prof='plan',am='create',q='',low=false,cart=[],ov=null,busy=false,mon=null,selC=null,cq='',viewId=null;
+const CATS=['Others','Grocery','Snacks','Drinks','Dairy','Household','Personal care'];
+const dk=ts=>new Date(ts).toDateString();
+const mk=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+d.getMonth()};
+const mlabel=k=>{const[y,m]=k.split('-');return new Date(+y,+m,1).toLocaleString('en',{month:'long'})+' '+String(y).slice(2)};
+const total=()=>ov!=null?ov:cart.reduce((s,x)=>s+x.qty*x.price,0);
+const profit=b=>b.items.reduce((s,x)=>s+(x.buy>0?(x.price-x.buy)*x.qty:0),0);
+const hm=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2500)}
+function modal(h){busy=true;$('#mod').innerHTML='<div class="sheet">'+h+'</div>';$('#mod').classList.add('on')}
+function closeM(){busy=false;$('#mod').classList.remove('on');$('#mod').innerHTML=''}
+
+/* ---------- scanner ---------- */
+let stream=null,timer=null,last='',lastT=0;
+async function startScan(){
+  stopScan();const v=$('#cam');if(!v)return;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    v.srcObject=stream;await v.play();
+    if(!('BarcodeDetector' in window)){toast('Auto scan not supported here. Type the barcode below.');return}
+    const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});
+    timer=setInterval(async()=>{if(busy)return;try{const r=await d.detect(v);if(r[0]){const c=r[0].rawValue;if(c!==last||Date.now()-lastT>2500){last=c;lastT=Date.now();onCode(c)}}}catch(e){}},350);
+  }catch(e){toast('Camera not available. Type the barcode below.')}
+}
+function stopScan(){clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}}
+const scanBox=()=>'<div class="cam"><video id="cam" playsinline muted></video><div class="frame"></div></div><div class="manual"><input id="mbc" inputmode="numeric" placeholder="Type barcode number"><button class="btn o sm" onclick="onCode($(\'#mbc\').value);$(\'#mbc\').value=\'\'">Add</button></div>';
+function onCode(c){c=String(c||'').replace(/[^\w-]/g,'');if(!c||busy)return;
+  if(scr==='stockscan'){stockModal(c,0)}
+  else if(S.items[c]){addCart(c)}else stockModal(c,1)}
+
+/* ---------- stock ---------- */
+function stockModal(bc,tb){const x=S.items[bc]||{};
+  modal(`<div class="mu ct">Barcode</div><input id="sb" value="${esc(bc)}" ${bc?'readonly':''} placeholder="auto"><div class="box" style="margin-top:8px"><label>Product name</label><input id="sn" value="${esc(x.name)}" placeholder="e.g. Haldiram moong dal"></div>
+  <div class="fr"><span>Buying price of 1 Piece (₹)</span><input id="sbp" type="number" inputmode="decimal" value="${x.buy||''}" placeholder="00"></div>
+  <div class="fr"><span>Selling price of 1 Piece (₹)</span><input id="ssp" type="number" inputmode="decimal" value="${x.sell||''}" placeholder="00"></div>
+  <div class="fr"><span>Current pieces in shop</span><input id="sq" type="number" inputmode="numeric" value="${x.qty!=null?x.qty:''}" placeholder="00"></div>
+  <div class="fr"><span>Category</span><select id="sc" style="width:55%">${CATS.map(c=>`<option ${x.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  <button class="btn o" onclick="saveStock(${tb})">Add stock</button><button class="btn c" onclick="closeM()">Cancel</button>`)}
+function saveStock(tb){const name=$('#sn').value.trim();if(!name)return toast('Enter product name');
+  let bc=$('#sb').value.trim().replace(/[^\w-]/g,'')||('M'+Date.now());
+  const sell=+$('#ssp').value;if(!sell)return toast('Enter selling price');
+  S.items[bc]={name,buy:+$('#sbp').value||0,sell,qty:+$('#sq').value||0,cat:$('#sc').value};save();closeM();
+  if(tb){addCart(bc)}else if(scr==='stockscan')toast('Stock saved');else render()}
+
+function itemsH(){
+  const it=Object.entries(S.items),pend=it.filter(([,x])=>!x.buy);
+  const src=(stab==='items'?it:pend).filter(([b,x])=>(!q||(x.name+b).toLowerCase().includes(q))&&(!low||x.qty<=5));
+  if(!it.length)return '<div class="ct" style="padding:30px 0"><div style="font-size:60px">⬆️</div><p class="mu">Welcome, tap Scan and Stock to add items</p></div>';
+  return src.map(([b,x])=>`<div class="li"><div class="nm"><b>${esc(x.name)}</b><div class="mu" style="font-size:15px">${esc(b)} · ${esc(x.cat)}${x.buy?'':' · buying price missing'}</div></div><div class="ct"><b>${fmt(x.sell)}</b><div style="font-size:15px;color:${x.qty<=5?'#d33':'var(--mu)'}">${x.qty} pc</div></div><button class="ic" onclick="stockModal('${b}',0)">✏️</button><button class="ic" onclick="delItem('${b}')">🗑️</button></div>`).join('')||'<p class="mu ct">No items</p>'}
+function delItem(b){modal(`<p class="ct"><b>Delete ${esc(S.items[b].name)}?</b></p><button class="btn o" onclick="delete S.items['${b}'];save();closeM();render()">Delete</button><button class="btn c" onclick="closeM()">Cancel</button>`)}
+function drawList(){const e=$('#lst');if(e)e.innerHTML=itemsH()}
+function shopH(){const it=Object.entries(S.items),pend=it.filter(([,x])=>!x.buy).length;
+  return `<div class="tabs"><button class="${stab==='items'?'on':''}" onclick="stab='items';render()">Shop items: ${it.length}</button><button class="${stab==='pend'?'on':''}" onclick="stab='pend';render()">Pending <span class="badge">${pend}</span></button></div>
+  <div class="box"><input id="q" placeholder="🔍 ${t('search')}" value="${esc(q)}" oninput="q=this.value.toLowerCase();drawList()"><button class="btn o" onclick="scr='stockscan';render()">${t('scan')}</button></div>
+  <div style="display:flex;gap:8px;margin-bottom:6px"><button class="chip ${low?'on':''}" onclick="low=!low;render()">📉 ${t('low')}</button><button class="chip" onclick="stockModal('',0)">+ Add manually</button></div><div id="lst">${itemsH()}</div>`}
+
+/* ---------- billing ---------- */
+function addCart(bc){const x=S.items[bc];const c=cart.find(i=>i.bc===bc);
+  if(c)c.qty++;else cart.push({bc,name:x.name,price:x.sell,buy:x.buy||0,qty:1});ov=null;drawCart();toast(x.name+' added')}
+function drawCart(){const c=$('#cart');if(!c)return;
+  c.innerHTML=cart.map((x,i)=>`<div class="li"><div class="nm">${esc(x.name)}</div><div>${x.qty} pc</div><b style="min-width:62px;text-align:right">${fmt(x.qty*x.price)}</b><button class="ic" onclick="editCart(${i})">✏️</button><button class="ic" onclick="cart.splice(${i},1);ov=null;drawCart()">🗑️</button></div>`).join('')||'<p class="mu ct">Scan a barcode to add items</p>';
+  $('#tot').innerHTML=`<div><div class="mu">Total <button class="ic" onclick="totModal()">✏️</button></div><b style="font-size:32px">${fmt(total())}</b></div>`+(cart.length?`<div class="pay"><button class="btn" onclick="pay('online')">Online</button><button class="btn o" onclick="pay('cash')">Cash</button><button class="btn c" onclick="pay('udhaar')">Udhaar</button></div>`:'')}
+function billH(){return scanBox()+`<div class="li" style="justify-content:space-between"><b style="color:var(--g);font-size:26px">Bill</b><button class="btn c sm" onclick="looseModal()">Loose Item</button></div><div id="cart"></div><div class="tot" id="tot"></div>`}
+function editCart(i){const x=cart[i];
+  modal(`<div class="ct"><b>${esc(x.name)}</b></div><div class="fr"><span>How many Pieces?</span><input id="eq" type="number" inputmode="numeric" value="${x.qty}" oninput="calcP(${i})"></div><div class="fr"><span>Price of 1 Piece (₹)</span><input id="ep" type="number" inputmode="decimal" value="${x.price}" oninput="calcP(${i})"></div>
+  <div class="box" style="margin-top:8px">Profit: <b id="epf" style="color:var(--g)"></b></div>${x.bc?'<label style="display:flex;gap:8px;align-items:center"><input id="eu" type="checkbox" style="width:24px;margin:0">Update this selling price as the new rate of the item</label>':''}
+  <button class="btn" onclick="okCart(${i})">OK</button>`);calcP(i)}
+function calcP(i){const x=cart[i];$('#epf').textContent=(((+$('#ep').value||0)-x.buy)*(+$('#eq').value||0)).toFixed(1)}
+function okCart(i){const x=cart[i];x.qty=Math.max(1,+$('#eq').value||1);x.price=+$('#ep').value||0;
+  const u=$('#eu');if(u&&u.checked&&S.items[x.bc]){S.items[x.bc].sell=x.price;save()}ov=null;closeM();drawCart()}
+function looseModal(){modal(`<div class="box"><label>Item name (optional)</label><input id="ln" placeholder="Loose item"></div><div class="fr"><span>Pieces / quantity</span><input id="lq" type="number" value="1"></div><div class="fr"><span>Price (₹)</span><input id="lp" type="number" inputmode="decimal" placeholder="00"></div><button class="btn" onclick="addLoose()">Add to bill</button><button class="btn c" onclick="closeM()">Cancel</button>`)}
+function addLoose(){const p=+$('#lp').value;if(!p)return toast('Enter price');cart.push({bc:'',name:$('#ln').value.trim()||'Loose item',price:p,buy:0,qty:+$('#lq').value||1});ov=null;closeM();drawCart()}
+function totModal(){modal(`<div class="box"><label>Edit total amount (₹)</label><input id="tv" type="number" inputmode="decimal" value="${total()}"></div><button class="btn" onclick="ov=Math.max(0,+$('#tv').value||0);closeM();drawCart()">OK</button><button class="btn c" onclick="ov=null;closeM();drawCart()">Reset</button>`)}
+function pay(m){if(!cart.length)return;
+  if(m==='cash')return finish('cash');
+  if(m==='online')return S.user.upi?qrModal():upiModal(1);
+  modal(`<div class="ct"><b>Udhaar customer</b></div><div class="box"><label>Name</label><input id="cn" placeholder="Customer name"></div><div class="box"><label>Phone no.</label><input id="cp" inputmode="numeric" placeholder="Phone number"></div><button class="btn" onclick="udh()">Save udhaar</button><button class="btn c" onclick="closeM()">Cancel</button>`)}
+function udh(){const n=$('#cn').value.trim(),p=$('#cp').value.replace(/\D/g,'');if(!n||p.length<10)return toast('Enter name and 10 digit phone');finish('udhaar',{name:n,phone:p})}
+function upiModal(go){modal(`<div class="ct"><b>UPI ID</b></div><div class="box"><label>Enter your UPI ID to make QR code</label><input id="up" value="${esc(S.user.upi||'')}" placeholder="name@upi"></div><p class="mu ct">Make sure you enter correct UPI ID. Check it in PayTM, PhonePe etc.</p><button class="btn" onclick="saveUpi(${go})">Save</button>`)}
+function saveUpi(go){const v=$('#up').value.trim();if(!/^[\w.\-]+@[\w.\-]+$/.test(v))return toast('Enter valid UPI ID like name@upi');S.user.upi=v;save();closeM();if(go)qrModal();else toast('UPI saved')}
+function qrModal(){const url=`upi://pay?pa=${encodeURIComponent(S.user.upi)}&pn=${encodeURIComponent(S.user.shop)}&am=${total()}&cu=INR`;
+  modal(`<div class="ct"><b style="font-size:26px">Scan to pay ${fmt(total())}</b><div id="qr" style="display:flex;justify-content:center;margin:12px 0;padding:10px;background:#fff;border-radius:12px"></div><p class="mu">${esc(S.user.upi)} <button class="link" onclick="upiModal(1)">change</button></p></div><button class="btn" onclick="finish('online')">Payment received</button><button class="btn c" onclick="closeM()">Cancel</button>`);
+  try{new QRCode($('#qr'),{text:url,width:210,height:210})}catch(e){$('#qr').textContent=url}}
+function finish(mode,cust){const items=cart.map(x=>({bc:x.bc,name:x.name,qty:x.qty,price:x.price,buy:x.buy}));
+  const b={id:S.nid++,ts:Date.now(),items,total:total(),mode,cust:cust||null,paid:mode!=='udhaar'};
+  items.forEach(x=>{if(x.bc&&S.items[x.bc])S.items[x.bc].qty=Math.max(0,S.items[x.bc].qty-x.qty)});
+  S.bills.unshift(b);save();cart=[];ov=null;closeM();viewId=b.id;scr='bill';render()}
+function billView(){const b=S.bills.find(x=>x.id===viewId);if(!b){scr='main';return render()}
+  const d=new Date(b.ts),txt=`*${S.user.shop}*%0A${d.toLocaleString('en-IN')}%0A`+b.items.map(x=>`${x.name} x${x.qty} = ${fmt(x.qty*x.price)}`).join('%0A')+`%0A*Total: ${fmt(b.total)}* (${b.mode})`;
+  return `<div class="hd"><button class="av" onclick="scr='main';render()">‹</button><div class="shopn ct">See Bill</div></div><div class="prn">${logo(34)} Dukaan Kosh</div><div class="recp"><div class="ct li" style="justify-content:center">${d.toLocaleString('en-IN')}</div>${b.items.map(x=>`<div class="li"><div class="nm">${esc(x.name)}</div><div>${x.qty} pc</div><b>${fmt(x.qty*x.price)}</b></div>`).join('')}<div class="li" style="border:0;justify-content:space-between;padding:14px 0"><span>${b.items.length} items <span class="tag ${b.mode}">${b.mode}</span>${b.cust?' '+esc(b.cust.name):''}</span><b style="font-size:34px">${fmt(b.total)}</b></div></div>
+  <div style="display:flex;gap:10px;margin:14px 12px"><a class="btn c" style="text-align:center;text-decoration:none" href="https://wa.me/?text=${txt}" target="_blank" rel="noopener">💬 Share</a></div><button class="btn" onclick="tab='bill';scr='main';render()">Make new bill</button>`}
+
+/* ---------- sales ---------- */
+function salesH(){
+  const tabs=`<div class="tabs"><button class="${sales==='sales'?'on':''}" onclick="sales='sales';render()">Sales</button><button class="${sales==='udhaar'?'on':''}" onclick="sales='udhaar';render()">Udhaar</button><button style="flex:.4" class="${sales==='top'?'on':''}" onclick="sales='top';render()">🏅</button></div>`;
+  if(sales==='udhaar')return tabs+udhaarH();if(sales==='top')return tabs+topH();
+  const today=S.bills.filter(b=>dk(b.ts)===new Date().toDateString()),sum=a=>a.reduce((s,b)=>s+b.total,0);
+  const cur=mk(Date.now()),months=[...new Set([cur,...S.bills.map(b=>mk(b.ts))])];mon=mon||cur;
+  const mb=S.bills.filter(b=>mk(b.ts)===mon);
+  const pend=Object.values(S.items).filter(x=>!x.buy).length;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{d,v:sum(S.bills.filter(b=>dk(b.ts)===d.toDateString()))}}),mx=Math.max(1,...days.map(x=>x.v));
+  return tabs+`<div style="display:flex;justify-content:space-between;gap:10px"><div><div class="mu">Sales of day</div><b style="font-size:38px">${fmt(sum(today))}</b></div><div class="box" style="flex:1;max-width:190px"><label>Month</label><select onchange="mon=this.value;render()">${months.map(m=>`<option value="${m}" ${m===mon?'selected':''}>${mlabel(m)}</option>`).join('')}</select></div></div>
+  <div class="mu">Month total: <b>${fmt(sum(mb))}</b> · Profit: <b style="color:var(--g)">${pend?'—':fmt(mb.reduce((s,b)=>s+profit(b),0))}</b></div>
+  ${pend?`<button class="warn" onclick="tab='shop';stab='pend';render()">Clear Pending items to see profit ➤</button>`:''}
+  <div class="bars">${days.map((x,i)=>`<div class="bar"><span class="mu">${fmt(x.v)}</span><i style="height:${Math.round(x.v/mx*100)}%"></i><span>${i===6?'Today':x.d.getDate()+' '+x.d.toLocaleString('en',{month:'short'})}</span></div>`).join('')}</div>
+  <div style="margin-top:14px"><b class="mu" style="font-size:22px">Bills of the day</b>${today.map(b=>`<div class="li"><b>${hm(b.ts)}</b><span class="tag ${b.mode}">${b.mode}</span><span class="mu nm">${b.items.length} Items</span><b>${fmt(b.total)}</b><button class="ic" onclick="viewId=${b.id};scr='bill';render()">👁️</button></div>`).join('')||'<p class="mu ct">No bills today</p>'}</div>`}
+function udhaarH(){
+  const map={};S.bills.filter(b=>b.mode==='udhaar'&&!b.paid).forEach(b=>{const k=b.cust.phone;(map[k]=map[k]||{name:b.cust.name,phone:k,bills:[]}).bills.push(b)});
+  const all=Object.values(map),tp=all.reduce((s,c)=>s+c.bills.reduce((a,b)=>a+b.total,0),0);
+  const list=all.filter(c=>!cq||(c.name+c.phone).toLowerCase().includes(cq));const c=map[selC];
+  return `<input placeholder="🔍 Search name or phone number" value="${esc(cq)}" oninput="cq=this.value.toLowerCase();clearTimeout(window._d);window._d=setTimeout(render,400)" style="margin-bottom:10px"><div class="grid2"><div>${list.map(x=>`<div class="cu ${x.phone===selC?'on':''}" onclick="selC='${x.phone}';render()"><b>${esc(x.name)}</b><div class="mu" style="font-size:15px">${x.phone}</div></div>`).join('')||'<span class="mu">No udhaar</span>'}</div><div>
+  <div class="box ct"><div class="mu">Total Pending Udhaar</div><b style="font-size:36px">${fmt(tp)}</b></div>
+  ${c?`<b>${esc(c.name)}</b> <span class="mu">${fmt(c.bills.reduce((a,b)=>a+b.total,0))}</span>${c.bills.map(b=>`<div class="li"><span class="nm mu">${new Date(b.ts).toLocaleDateString('en-IN')}</span><b>${fmt(b.total)}</b><button class="chip" onclick="payU(${b.id})">Paid</button></div>`).join('')}<a class="btn c" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Namaste '+c.name+', aapka '+S.user.shop+' me '+fmt(c.bills.reduce((a,b)=>a+b.total,0))+' udhaar baaki hai. Kripya jald bhugtan karein.')}">💬 Remind</a>`:'<div class="box mu">⬅️ Select customer to see their udhaar khaata</div>'}</div></div>`}
+function payU(id){const b=S.bills.find(x=>x.id===id);b.paid=true;save();render();toast('Marked as paid')}
+function topH(){const m={},cur=mk(Date.now());
+  S.bills.filter(b=>mk(b.ts)===cur).forEach(b=>b.items.forEach(x=>{const e=m[x.name]=m[x.name]||{n:x.name,q:0,v:0};e.q+=x.qty;e.v+=x.qty*x.price}));
+  const a=Object.values(m).sort((x,y)=>y.q-x.q).slice(0,50);
+  return `<div class="box ct"><b style="font-size:22px;color:var(--ol)">Top 50 selling items this month</b></div>`+(a.map((x,i)=>`<div class="li"><b style="width:30px">${i+1}</b><span class="nm">${esc(x.n)}</span><span class="mu">${x.q} pc</span><b>${fmt(x.v)}</b></div>`).join('')||'<p class="mu ct">No sales yet this month</p>')}
+
+/* ---------- profile ---------- */
+function profH(){const u=S.user,left=Math.max(0,10-Math.floor((Date.now()-u.start)/864e5));
+  const tabs=`<div class="tabs">${[['plan','My Plan'],['set','Settings'],['ord','Orders']].map(([k,n])=>`<button class="${prof===k?'on':''}" onclick="prof='${k}';render()">${n}</button>`).join('')}</div>`;
+  let body='';
+  if(prof==='plan')body=`<div class="box"><b style="font-size:26px">Free trial active</b><div style="display:flex;justify-content:space-between" class="mu"><span>you are using Dukaan Kosh for free</span><b style="font-size:26px;color:var(--tx)">${left} days left</b></div></div><p class="ct mu">Choose a plan to continue later.<br>(your current remaining days will get added)</p><div class="plans"><div class="plan"><div>Monthly Plan</div><b style="font-size:34px">₹99</b> <s class="mu">₹149</s><div style="color:var(--g)"><b>For Month</b></div><div class="mu">Just ₹3 per day</div><button class="btn" onclick="toast('Payment gateway needs to be connected')">Buy Plan</button></div><div class="plan y"><div>Yearly Plan</div><b style="font-size:34px">₹990</b> <s class="mu">₹1490</s><div style="color:var(--o)"><b>For Year · Best Value</b></div><div class="mu">Just ₹2.5 per day</div><button class="btn o" onclick="toast('Payment gateway needs to be connected')">Buy Plan</button></div></div>`;
+  if(prof==='set')body=`<div class="box"><label>Language</label><select onchange="S.user.lang=this.value;save();render()"><option value="en" ${u.lang==='en'?'selected':''}>English</option><option value="hi" ${u.lang==='hi'?'selected':''}>हिन्दी</option></select></div><div class="box"><label>Enter UPI ID to make QR code</label><div style="display:flex;gap:6px"><input id="up" value="${esc(u.upi||'')}" placeholder="name@upi"><button class="btn o sm" style="margin-top:4px" onclick="saveUpi(0)">✓</button></div></div><div class="box"><label>Joining code for your staff to join your shop</label><button class="btn" onclick="S.user.code=String(Math.floor(100000+Math.random()*900000));save();render()">Make code</button>${u.code?`<div class="ct" style="font-size:40px;font-weight:700;letter-spacing:6px">${u.code}</div>`:''}<p class="ct mu">Staff can use their own phones. (Staff sync needs an online server.)</p></div>`;
+  if(prof==='ord')body=`<div class="box fr"><b style="flex:1">Online Orders</b><select style="width:45%" onchange="S.user.oo=this.value;save()"><option ${u.oo==='On'?'':'selected'}>Off</option><option ${u.oo==='On'?'selected':''}>On</option></select></div><div class="box fr"><b style="flex:1">You give Delivery?</b><select style="width:45%" onchange="S.user.dl=this.value;save()"><option ${u.dl==='Yes'?'selected':''}>Yes</option><option ${u.dl==='Yes'?'':'selected'}>No</option></select></div>`;
+  return `<div class="hd"><button class="av" onclick="scr='main';render()">‹</button><div class="shopn ct">My profile</div></div><div class="hd"><div class="av" style="width:64px;height:64px">👤</div><div class="shopn">${esc(u.shop)}<div class="mu" style="font-size:18px;font-weight:400">${u.phone}</div></div><button class="chip" onclick="S.session=false;save();scr='main';render()">Log Out</button><button class="chip" onclick="delAcc()">🗑️</button></div>${tabs}${body}`}
+function delAcc(){modal(`<p class="ct"><b>Delete account and all data from this device?</b></p><button class="btn o" onclick="S={user:null,session:false,items:{},bills:[],nid:1};save();closeM();scr='main';render()">Delete everything</button><button class="btn c" onclick="closeM()">Cancel</button>`)}
+
+/* ---------- auth + shell ---------- */
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M4 10l16 26L36 10l-7 0-9 14-9-14z" fill="#84b068"/><path d="M14 2h12l-6 8z" fill="#d08c22"/></svg>`;
+function authH(){const cr=!S.user||am==='create';
+  return `<div class="ct" style="padding-top:24px">${logo(80)}<h1 style="margin:8px 0 0">Welcome to Dukaan Kosh</h1><h2 style="margin:0 0 14px;color:${cr?'var(--g)':'var(--o)'}">${cr?'Create account':'Login'}</h2></div>
+  ${cr?'<div class="box"><label>Shop name</label><input id="as" placeholder="Write here"></div>':''}<div class="box"><label>Your phone no.</label><input id="ap" inputmode="numeric" maxlength="10" placeholder="Write here"></div><div class="box"><label>${cr?'Create 4 Digit Password':'Your 4 Digit Password'}</label><input id="aw" type="password" inputmode="numeric" maxlength="4" placeholder="Write here"></div>
+  ${cr?'<div class="box"><label>Select Language</label><select id="al"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>':''}
+  <button class="btn ${cr?'':'o'}" onclick="auth(${cr})">${cr?'Next':'Login'}</button><p class="ct mu">${cr?'Already have account?':'New user?'} <button class="link" onclick="am='${cr?'login':'create'}';${S.user?'':'toast(\'No account yet, create one first\');'}render()">${cr?'Login here':'Create account'}</button></p>`}
+function auth(cr){const p=$('#ap').value.replace(/\D/g,''),w=$('#aw').value;
+  if(p.length!==10)return toast('Enter 10 digit phone number');if(!/^\d{4}$/.test(w))return toast('Password must be 4 digits');
+  if(cr){const s=$('#as').value.trim();if(!s)return toast('Enter shop name');S.user={phone:p,pin:w,shop:s,lang:$('#al').value,start:Date.now()};S.session=true}
+  else{if(!S.user||S.user.phone!==p||S.user.pin!==w)return toast('Wrong phone or password');S.session=true}
+  save();scr='main';tab='shop';render()}
+function render(){stopScan();const a=$('#app');
+  if(!S.user||!S.session){a.innerHTML=authH();return}
+  if(scr==='profile'){a.innerHTML=profH();return}
+  if(scr==='bill'){a.innerHTML=billView();return}
+  if(scr==='stockscan'){a.innerHTML=`<div class="hd"><button class="av" onclick="scr='main';render()">‹</button><div class="shopn ct">Scan Barcode</div></div>${scanBox()}<p class="mu ct">Scan or type a barcode. New items open the Add stock form; existing items open for editing.</p>`;startScan();return}
+  const body=tab==='shop'?shopH():tab==='bill'?billH():salesH();
+  a.innerHTML=`<div class="hd"><button class="av" onclick="scr='profile';render()">👤</button><div class="shopn" onclick="scr='profile';render()">${esc(S.user.shop)}</div><button class="chip" onclick="scr='profile';prof='ord';render()">🛍️ Orders: 0</button><button class="av" onclick="scr='profile';prof='plan';render()">${logo(26)}</button></div>${body}
+  <div class="nav"><button class="${tab==='shop'?'on':''}" onclick="tab='shop';render()"><span>🏪</span>${t('shop')}</button><button class="mid ${tab==='bill'?'on':''}" onclick="tab='bill';render()"><span>🧾</span>${t('bill')}</button><button class="${tab==='sales'?'on':''}" onclick="tab='sales';render()"><span>👛</span>${t('sales')}</button></div>`;
+  if(tab==='bill'){drawCart();startScan()}}
+render();
+</script></body></html>
